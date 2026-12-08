@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A Spotify-inspired layout study created with CSS Grid and Flexbox only.">
+  <title>Spotify — Grid & Flexbox Layout Study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Local SVG icons: the entire page works offline. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="icon-defs">
+    <symbol id="icon-spotify" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.8"/>
+      <path d="M8.2 13.3c6.5-2 12.7-1.3 17.1 1.3M9.4 17.2c5.7-1.8 11.1-1.1 15 1.1M10.4 20.9c4.6-1.2 8.8-.8 12.2 1.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.7" cy="10.7" r="7.2"/><path d="m16 16 5 5"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3.3"/><path d="M5.4 19.3c.5-3.5 3.1-5.4 6.6-5.4s6.1 1.9 6.6 5.4"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 4v16M4 12h16"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.7 8.8c0 4.1-8.7 10.5-8.7 10.5S3.3 12.9 3.3 8.8a4.5 4.5 0 0 1 8.7-1.5 4.5 4.5 0 0 1 8.7 1.5Z"/>
+    </symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24">
+      <path d="M3 7h2.8c4.5 0 7.8 10 12.3 10H21m-4-4 4 4-4 4M3 17h2.8c1.9 0 3.6-1.8 5-3.8m3.3-3.5C15.3 8 16.5 7 18.1 7H21m-4-4 4 4-4 4"/>
+    </symbol>
+    <symbol id="icon-previous" viewBox="0 0 24 24">
+      <path d="M5 4v16M19 5 7 12l12 7Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24">
+      <path d="M19 4v16M5 5l12 7-12 7Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24">
+      <path d="M3 8v-.6C3 5.4 4.5 4 6.5 4H20l-3.5-3M20 4l-3.5 3M21 16v.6c0 2-1.5 3.4-3.5 3.4H4l3.5 3M4 20l3.5-3"/>
+    </symbol>
+    <symbol id="icon-queue" viewBox="0 0 24 24">
+      <path d="M3 5h18M3 10h18M3 15h13M18 14v7m-3.5-3.5L18 21l3.5-3.5"/>
+    </symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24">
+      <path d="M4 9v6h4l5 4V5L8 9H4Zm12-1c1.5 1.2 2.1 2.6 2.1 4s-.6 2.8-2.1 4m2.8-11c2.4 2 3.4 4.3 3.4 7s-1 5-3.4 7"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <!-- TOP: Flexbox alignment -->
+    <header class="topbar">
+      <div class="site-logo" aria-label="Spotify-inspired logo">
+        <svg class="icon spotify-icon" aria-hidden="true"><use href="#icon-spotify"></use></svg>
+      </div>
+      <div class="search-bar" aria-label="Search field mockup">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+        <span>What do you want to play?</span>
+      </div>
+      <div class="profile-icon" aria-label="Profile icon">
+        <svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>
+      </div>
+    </header>
+
+    <!-- MIDDLE: Main two-column CSS Grid -->
+    <div class="workspace">
+      <aside class="library-panel" aria-label="Your Library">
+        <div class="library-heading">
+          <h2>Your Library</h2>
+          <svg class="icon icon-plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+        </div>
+        <div class="library-items">
+          <div class="playlist-row">
+            <div class="playlist-art playlist-blue" aria-hidden="true"></div>
+            <div class="playlist-details"><h3>Playlist 01</h3><p>Playlist</p></div>
+          </div>
+          <div class="playlist-row">
+            <div class="playlist-art playlist-rose" aria-hidden="true"></div>
+            <div class="playlist-details"><h3>Playlist 02</h3><p>Playlist</p></div>
+          </div>
+          <div class="playlist-row">
+            <div class="playlist-art playlist-olive" aria-hidden="true"></div>
+            <div class="playlist-details"><h3>Playlist 03</h3><p>Playlist</p></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="music-panel">
+        <section class="trending-section" aria-labelledby="trending-title">
+          <h1 id="trending-title">Trending songs</h1>
+          <!-- THREE COLUMNS: CSS Grid, solid-color cover placeholders -->
+          <div class="albums-grid">
+            <article class="album-card">
+              <div class="album-art album-lavender" aria-label="Lavender album placeholder"></div>
+              <h3>Album 1</h3>
+            </article>
+            <article class="album-card">
+              <div class="album-art album-tan" aria-label="Tan album placeholder"></div>
+              <h3>Album 2</h3>
+            </article>
+            <article class="album-card">
+              <div class="album-art album-slate" aria-label="Blue-gray album placeholder"></div>
+              <h3>Album 3</h3>
+            </article>
+          </div>
+        </section>
+
+        <section class="artists-section" aria-labelledby="artists-title">
+          <h2 id="artists-title">Popular artists</h2>
+          <!-- SIX COLUMNS: CSS Grid, circular placeholders -->
+          <div class="artists-grid">
+            <article class="artist-card"><div class="artist-art artist-gray" aria-hidden="true"></div><h3>Artist 1</h3></article>
+            <article class="artist-card"><div class="artist-art artist-lilac" aria-hidden="true"></div><h3>Artist 2</h3></article>
+            <article class="artist-card"><div class="artist-art artist-sage" aria-hidden="true"></div><h3>Artist 3</h3></article>
+            <article class="artist-card"><div class="artist-art artist-beige" aria-hidden="true"></div><h3>Artist 4</h3></article>
+            <article class="artist-card"><div class="artist-art artist-teal" aria-hidden="true"></div><h3>Artist 5</h3></article>
+            <article class="artist-card"><div class="artist-art artist-mauve" aria-hidden="true"></div><h3>Artist 6</h3></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- BOTTOM: Player is the third row of the page's main Grid. No positioning. -->
+    <footer class="player-bar">
+      <div class="current-track">
+        <div class="track-art" aria-hidden="true"></div>
+        <div class="track-details"><strong>Song Title</strong><span>Artist Name</span></div>
+        <svg class="icon heart-icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+      </div>
+      <div class="playback">
+        <div class="playback-buttons">
+          <svg class="icon" aria-hidden="true"><use href="#icon-shuffle"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="#icon-previous"></use></svg>
+          <span class="play-circle"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg></span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-next"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="#icon-repeat"></use></svg>
+        </div>
+        <div class="song-progress"><span>1:24</span><div class="track-progress"><div class="track-progress-fill"></div></div><span>3:56</span></div>
+      </div>
+      <div class="player-extras">
+        <svg class="icon" aria-hidden="true"><use href="#icon-queue"></use></svg>
+        <svg class="icon" aria-hidden="true"><use href="#icon-volume"></use></svg>
+        <div class="volume-progress"><div class="volume-fill"></div></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

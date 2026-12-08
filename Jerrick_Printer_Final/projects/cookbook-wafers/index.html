@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookbook: Communion Wafers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="screen">
+    <h1>Cookbook:<br>Communion<br>Wafers</h1>
+    <p class="sub">Flour. Water. Heat.<br>Make sixteen wafers step by step.</p>
+    <p class="info">1 cup water<br>2 cups all-purpose flour<br>Yield: 16 wafers<br>Time: 30 minutes</p>
+    <button class="button" onclick="goTo('knead')">START MAKING →</button>
+  </section>
+
+  <section class="screen center" id="knead">
+    <h2>KNEAD</h2>
+    <p>Click the button until the dough becomes smooth.</p>
+    <div class="dough" id="dough"></div>
+    <button class="button" onclick="kneadDough()">KNEAD</button>
+    <p class="progress" id="kneadText">0 / 3</p>
+    <button class="button hidden" id="divideButton" onclick="goTo('divide')">NEXT: DIVIDE →</button>
+  </section>
+
+  <section class="screen center" id="divide">
+    <h2>DIVIDE</h2>
+    <p>Turn one dough into four equal portions.</p>
+    <div class="portion-area" id="portionArea"><div class="portion"></div></div>
+    <button class="button" id="divideOnce" onclick="divideFour()">DIVIDE INTO 4</button>
+    <button class="button hidden" id="divideAgain" onclick="makeSixteen()">DIVIDE AGAIN</button>
+    <button class="button hidden" id="flattenButton" onclick="goTo('flatten')">NEXT: FLATTEN →</button>
+  </section>
+
+  <section class="screen center" id="flatten">
+    <h2>FLATTEN</h2>
+    <p>Click every dough ball to flatten it.</p>
+    <div class="wafer-area" id="waferArea"></div>
+    <p class="progress" id="flatCount">0 / 16 flattened</p>
+    <button class="button hidden" id="crossButton" onclick="startCrossStep()">ADD CROSSES →</button>
+  </section>
+
+  <section class="screen center hidden" id="crossStep">
+    <h2>ADD A CROSS?</h2>
+    <p>Click any wafer to add a small cross.</p>
+    <div class="wafer-area" id="crossArea"></div>
+    <button class="button" onclick="goTo('bake')">BAKE THEM →</button>
+  </section>
+
+  <section class="screen center oven" id="bake">
+    <h2>BAKE</h2>
+    <p>Preheat to 450°F / 230°C.</p>
+    <div class="timer" id="timer">03:00</div>
+    <button class="button" id="bakeButton" onclick="startBake()">BAKE</button>
+    <button class="button hidden" id="flipButton" onclick="flipWafers()">FLIP THEM</button>
+    <button class="button hidden" id="bakeAgainButton" onclick="startSecondBake()">BAKE 3 MORE MINUTES</button>
+    <button class="button hidden" id="doneButton" onclick="goTo('done')">FINISH →</button>
+  </section>
+
+  <section class="screen center" id="done">
+    <h2 class="done-title">DONE.</h2>
+    <div class="wafer-area" id="finalWafers"></div>
+    <h2>16 WAFERS</h2>
+    <p>Take the wafers out of the oven and let them cool.</p>
+    <button class="button" onclick="location.reload()">MAKE AGAIN ↻</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

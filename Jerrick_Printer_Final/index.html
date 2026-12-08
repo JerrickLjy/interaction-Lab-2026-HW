@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eeedeb">
+  <meta name="description" content="Jerrick's Fall 2026 Parsons Interaction Design Lab projects. Print a project, view the website, and shred the paper to begin again.">
+  <title>Jerrick — Interaction Design Lab / Fall 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <main class="page">
+    <header class="identity">
+      <h1>JERRICK</h1>
+      <p class="course">Parsons Interaction Design Lab</p>
+      <p class="semester">Fall 2026</p>
+    </header>
+
+    <section class="printer-experience" aria-label="Interactive printer project archive">
+      <div class="printer-stage" id="printerStage">
+
+        <!-- The machine illustration is a transparent, original SVG.
+             The square buttons and printed paper are separate HTML layers. -->
+        <div class="machine" id="machine">
+          <img class="machine-shell" src="assets/printer-shell.svg" alt="" draggable="false">
+
+          <nav class="hardware-keys" aria-label="Select a project to print">
+            <button class="project-key" type="button" data-project="0"
+              aria-label="Print Journal Walk" title="Journal Walk"></button>
+            <button class="project-key" type="button" data-project="1"
+              aria-label="Print Spotify Web" title="Spotify Web"></button>
+            <button class="project-key" type="button" data-project="2"
+              aria-label="Print Deep Dive" title="Deep Dive"></button>
+            <button class="project-key" type="button" data-project="3"
+              aria-label="Print Cookbook: Wafers" title="Cookbook: Wafers"></button>
+            <button class="project-key" type="button" data-project="4"
+              aria-label="Print New York: Before &amp; After" title="Interview"></button>
+            <button class="project-key" type="button" data-project="5"
+              aria-label="Print Dwell: The Outdoor Issue" title="Dwell Magazine"></button>
+
+            <button class="shred-key" id="shredButton" type="button"
+              aria-label="Shred printed paper" title="Shred the paper"></button>
+          </nav>
+        </div>
+
+        <!-- The top edge of the receipt stays hidden behind the black output slot. -->
+        <div class="paper-window" id="paperWindow" aria-hidden="true">
+          <article class="receipt" id="receipt">
+            <div class="receipt-top">
+              <span>Jerrick / Fall 2026</span>
+              <span id="receiptNumber">OUTPUT NO. 01</span>
+            </div>
+            <div class="receipt-rule"></div>
+            <h2 id="receiptTitle">Journal Walk</h2>
+            <p class="receipt-category" id="receiptCategory">01 / PHOTO JOURNAL</p>
+            <p class="receipt-description" id="receiptDescription">A photographic walk through a day in New York City.</p>
+            <div class="receipt-bottom">
+              <a id="projectLink" href="projects/journal-walk/index.html" target="_blank" rel="noopener noreferrer">
+                VIEW PROJECT <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <div class="slot-lip" aria-hidden="true"></div>
+
+        <!-- For the tearing animation only; JavaScript makes visual paper strips here. -->
+        <div class="shred-layer" id="shredLayer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Announced only to screen readers; visually the machine remains minimal. -->
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+
+    <noscript>
+      <nav class="no-js" aria-label="Projects">
+        <p>JavaScript is needed for the printer animation. Your projects are still available:</p>
+        <a href="projects/journal-walk/index.html">Journal Walk</a>
+        <a href="projects/spotify-web/index.html">Spotify Web</a>
+        <a href="projects/deep-dive/index.html">Deep Dive</a>
+        <a href="projects/cookbook-wafers/index.html">Cookbook Wafers</a>
+        <a href="projects/interview/index.html">Three Interviews</a>
+        <a href="projects/dwell-magazine/index.html">Dwell Magazine</a>
+      </nav>
+    </noscript>
+  </main>
+
+</body>
+</html>
